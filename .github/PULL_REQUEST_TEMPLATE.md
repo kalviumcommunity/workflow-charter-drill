@@ -19,3 +19,33 @@ Fixes # (issue)
 - [ ] My changes generate no new warnings
 - [ ] I have added tests that prove my fix is effective or that my feature works
 - [ ] New and existing unit tests pass locally with my changes
+
+
+
+# What Changed
+
+Describe the code, configuration, documentation, or workflow changes included in this pull request.
+
+---
+
+# Why This Change
+
+Explain the business, technical, or operational reason for making this change.
+
+---
+
+# How It Was Tested
+
+Describe the tests, validation steps, or manual verification performed before submitting this PR.
+
+---
+
+# Screenshot or Log Evidence
+
+Provide screenshots, terminal output, logs, or other evidence demonstrating that the change works as expected.
+
+---
+
+# Risks and Dependencies
+
+List any known risks, assumptions, dependencies, migration requirements, or follow-up work associated with this change.
