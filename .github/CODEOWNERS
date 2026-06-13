@@ -1,3 +1,22 @@
+# CODEOWNERS
+# Project ownership rules for automated review assignment.
+
+# API ownership: Backend team owns the API surface and must review schema,
+# contract, and server-side changes that could affect integrations.
+/src/api/ @backend-team
+
+# Payments ownership: Payment code requires both a lead engineer and a
+# security reviewer to ensure correctness and compliance with payment rules.
+/src/payments/ @lead-engineer @security-reviewer
+
+# Platform ownership: Repository configuration, CI, and infrastructure code
+# live in these locations and are owned by the platform team.
+/.github/ @platform-team
+/terraform/ @platform-team
+
+# Docs ownership: Documentation should be owned by the docs team; if a
+# docs team is not available, all engineers are expected to review docs changes.
+/docs/ @docs-team @all-engineers
 # This is the CODEOWNERS file.
 # It defines who is responsible for different parts of the codebase.
 
