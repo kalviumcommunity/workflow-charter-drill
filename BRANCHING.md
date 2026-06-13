@@ -1,26 +1,62 @@
-# Workflow Charter: Branching & Release Strategy
+# Branching Strategy
 
-This document defines the governance for the `workflow-charter-drill` repository.
+## Naming Convention
 
-## 1. Branching Model: GitHub Flow
-- **main**: The only stable branch. Always deployable. Direct pushes are strictly forbidden.
-- **feature/**: For new features or non-critical improvements.
-- **bugfix/**: For resolving identified bugs.
-- **hotfix/**: For critical production issues (branched from `main` and merged back immediately).
+| Type | Format | Example |
+|--------|--------|---------|
+| Feature | feature/ | feature/user-authentication |
+| Bug Fix | bugfix/ | bugfix/login-error |
+| Hotfix | hotfix/ | hotfix/payment-failure |
+| Release | release/ | release/v1.4.0 |
+| Chore | chore/ | chore/update-dependencies |
 
-## 2. Commit Standards
-We follow **Conventional Commits**:
-- `feat:` for new features
-- `fix:` for bug fixes
-- `chore:` for maintenance
-- `docs:` for documentation changes
+---
 
-## 3. Pull Request Requirements
-- Must use the PR template.
-- Requires successful CI/CD pipeline execution.
-- Requires at least 1 approval from a member of the `@CODEOWNERS`.
-- No merge conflicts allowed.
+## Protected Branches
 
-## 4. Release Process
-- Every merge to `main` must be tagged with a semantic version (e.g., `v1.0.0`).
-- Releases are automatically generated via GitHub Actions upon tagging.
+### main
+
+Requirements:
+- No direct pushes
+- Pull requests required
+- Minimum 1 approval
+- All CI checks passing
+
+Reason:
+- Prevents unstable code from reaching production.
+
+### release/*
+
+Requirements:
+- Pull requests required
+- CI checks required
+
+Reason:
+- Protects release candidates.
+
+---
+
+## Branch Lifecycle
+
+1. Create branch from main.
+2. Implement changes.
+3. Sync with main regularly.
+4. Open pull request.
+5. Pass validation gates.
+6. Receive review approval.
+7. Merge via squash merge.
+8. Delete branch.
+
+Maximum branch lifetime:
+- 7 days
+
+---
+
+## Sync Policy
+
+Developers must sync daily.
+
+Command:
+
+git fetch origin
+git rebase origin/main
