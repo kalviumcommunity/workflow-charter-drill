@@ -1,21 +1,14 @@
-# Pull Request Template
+## What Changed
+Describe the user-visible or system-level outcome of this pull request in 2–3 sentences. Explain the main behavior or capability that changed.
 
-## Description
-Please include a summary of the change and which issue is fixed. Include relevant motivation and context.
+## Why This Change
+Link the work to the ticket, bug, or reason for the change and explain the approach chosen for the fix or improvement.
 
-Fixes # (issue)
+## How It Was Tested
+List the manual checks, automated checks, or smoke tests you ran to confirm the change works as expected.
 
-## Type of change
-- [ ] Bug fix (non-breaking change which fixes an issue)
-- [ ] New feature (non-breaking change which adds functionality)
-- [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected)
-- [ ] Documentation update
+## Screenshot or Log Evidence
+Attach a screenshot, terminal snippet, or log output that demonstrates the result of your change.
 
-## Checklist:
-- [ ] My code follows the style guidelines of this project
-- [ ] I have performed a self-review of my own code
-- [ ] I have commented my code, particularly in hard-to-understand areas
-- [ ] I have made corresponding changes to the documentation
-- [ ] My changes generate no new warnings
-- [ ] I have added tests that prove my fix is effective or that my feature works
-- [ ] New and existing unit tests pass locally with my changes
+## Risks and Dependencies
+Note any deployment risks, side effects, or dependent pull requests that reviewers should consider before approving.

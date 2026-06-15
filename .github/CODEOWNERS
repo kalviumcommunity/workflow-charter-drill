@@ -1,6 +1,17 @@
-# This is the CODEOWNERS file.
-# It defines who is responsible for different parts of the codebase.
+# Review ownership for the workflow-charter-drill repository.
 
-* @kalviumcommunity/devops-instructors
+# Payment and checkout logic is owned by the finance platform team because
+# changes here affect billing behavior and user revenue flows.
 /src/payments.js @kalviumcommunity/fintech-team
+
+# Authentication and session logic is owned by the security team because
+# changes here affect identity, tokens, and access control.
 /src/auth.js @kalviumcommunity/security-team
+
+# Repository governance files are owned by the DevOps team because
+# branch protection, CI, and pull request workflow changes affect every developer.
+/.github/ @kalviumcommunity/devops-instructors
+
+# Documentation updates are owned by the docs maintainers because they affect
+# onboarding, contribution guidance, and release communication.
+/docs/ @kalviumcommunity/docs-team
