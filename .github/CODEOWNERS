@@ -1,6 +1,63 @@
-# This is the CODEOWNERS file.
-# It defines who is responsible for different parts of the codebase.
+# CODEOWNERS
+#
+# This file defines code ownership for the workflow-charter-drill repository.
+# GitHub uses this file to automatically request reviews from the correct
+# owners when a pull request touches files under the listed paths.
+#
+# Format: <pattern> <owner1> <owner2> ...
+# Patterns are evaluated top-to-bottom; the last matching rule wins.
+#
+# Ownership assignments are based on domain expertise and accountability,
+# not convenience. Every path below has a specific reason it requires a
+# designated owner.
 
-* @kalviumcommunity/devops-instructors
-/src/payments.js @kalviumcommunity/fintech-team
-/src/auth.js @kalviumcommunity/security-team
+# ──────────────────────────────────────────────────────────────────────────────
+# Global fallback: all files not matched by a more specific rule below require
+# a review from the repository maintainer. This ensures no file is ever merged
+# without at least one accountable human review.
+# ──────────────────────────────────────────────────────────────────────────────
+* @mahilmithranks
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Payment logic (/src/payments.js)
+#
+# Reason: Payment calculation errors have direct financial consequences for
+# end users and the business. A miscalculated tax rate or a rounding bug in
+# calculateTotal() can result in users being overcharged or undercharged.
+# This path must be reviewed by the fintech or backend lead who understands
+# the tax and discount domain rules, not just any available reviewer.
+# ──────────────────────────────────────────────────────────────────────────────
+/src/payments.js @mahilmithranks
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Authentication module (/src/auth.js)
+#
+# Reason: Authentication code controls who can access the system. A mistake
+# here — an incorrectly validated JWT, a missing expiry check, or a broken
+# token revocation flow — can expose user accounts or allow unauthorized
+# access. Changes to this file require review by the security-aware lead to
+# ensure no vulnerability is introduced under time pressure.
+# ──────────────────────────────────────────────────────────────────────────────
+/src/auth.js @mahilmithranks
+
+# ──────────────────────────────────────────────────────────────────────────────
+# CI/CD and GitHub workflow configuration (/.github/)
+#
+# Reason: Changes to GitHub Actions workflows, CODEOWNERS, and PR templates
+# directly affect the validation gates that protect main. A misconfigured
+# ci.yml can silently disable status checks, allowing broken code to merge.
+# A changed CODEOWNERS file can remove required reviewers from sensitive paths.
+# Only the repository maintainer should approve changes to this governance layer.
+# ──────────────────────────────────────────────────────────────────────────────
+/.github/ @mahilmithranks
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Governance and charter documents (root *.md files)
+#
+# Reason: Documents like BRANCHING.md, WORKFLOW-CHARTER.md, and AUDIT.md
+# define the rules the whole team follows. An unauthorized or unconsidered
+# change to branching strategy or PR standards can silently degrade the
+# process quality for all contributors. These documents must be approved
+# by the maintainer to ensure any policy change is deliberate and communicated.
+# ──────────────────────────────────────────────────────────────────────────────
+/*.md @mahilmithranks
