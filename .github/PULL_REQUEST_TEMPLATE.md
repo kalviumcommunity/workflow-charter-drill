@@ -1,21 +1,49 @@
-# Pull Request Template
+## What Changed
 
-## Description
-Please include a summary of the change and which issue is fixed. Include relevant motivation and context.
+<!-- Summarize the changes in this PR in 2–4 bullet points. List each modified file or module and what was changed in it — not why, just what. -->
 
-Fixes # (issue)
+-
+-
+-
 
-## Type of change
-- [ ] Bug fix (non-breaking change which fixes an issue)
-- [ ] New feature (non-breaking change which adds functionality)
-- [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected)
-- [ ] Documentation update
+## Why This Change
 
-## Checklist:
-- [ ] My code follows the style guidelines of this project
-- [ ] I have performed a self-review of my own code
-- [ ] I have commented my code, particularly in hard-to-understand areas
-- [ ] I have made corresponding changes to the documentation
-- [ ] My changes generate no new warnings
-- [ ] I have added tests that prove my fix is effective or that my feature works
-- [ ] New and existing unit tests pass locally with my changes
+<!-- Explain the motivation for this change. Reference the issue, bug report, or product requirement that necessitated it. If this is a hotfix, state the production symptom it addresses. -->
+
+Closes # <!-- issue number -->
+
+## How It Was Tested
+
+<!-- Describe the specific test actions taken: unit tests written, manual test steps executed, or endpoints hit. State the environment (local, staging) and the outcome observed. Do not leave this blank — "it works" is not a valid test description. -->
+
+- [ ] Unit tests pass locally (`npm test`)
+- [ ] Manually tested endpoint: `<method> <path>` → expected: `<response>`
+- [ ] Tested on environment: `local` / `staging`
+
+## Screenshot or Log Evidence
+
+<!-- Attach a screenshot, terminal output, or log snippet that proves the expected behavior. For backend changes, paste the relevant curl response or log line. For UI changes, attach a before/after screenshot. -->
+
+```
+<!-- paste log output or curl response here -->
+```
+
+## Risks and Dependencies
+
+<!-- State any risks introduced by this change (e.g., database migration required, breaking API change, third-party dependency added) and any PRs or deploys this change depends on. If there are no risks, state "No known risks." explicitly. -->
+
+**Risks:**
+-
+
+**Dependencies on other PRs/deploys:**
+-
+
+---
+
+### Pre-merge Checklist
+
+- [ ] Branch is up to date with `main` (rebased, not merged)
+- [ ] All CI status checks are passing
+- [ ] CODEOWNERS approval received for affected paths
+- [ ] No commented-out code or debug statements left in
+- [ ] PR title follows Conventional Commits format (e.g., `feat(scope): description`)
