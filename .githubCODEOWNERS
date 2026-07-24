@@ -1,0 +1,8 @@
+# Backend API files
+/src/ @backend-team
+
+# Documentation files
+/docs/ @documentation-team
+
+# GitHub workflows and configuration
+/.github/ @platform-team
