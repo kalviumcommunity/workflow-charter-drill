@@ -1,6 +1,8 @@
-# This is the CODEOWNERS file.
-# It defines who is responsible for different parts of the codebase.
+* @core-team
+/src/app.js @core-team
 
-* @kalviumcommunity/devops-instructors
-/src/payments.js @kalviumcommunity/fintech-team
-/src/auth.js @kalviumcommunity/security-team
+* @security-team
+/src/auth.js @security-team
+
+* @finance-team
+/src/payments.js @finance-team

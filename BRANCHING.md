@@ -1,26 +1,30 @@
-# Workflow Charter: Branching & Release Strategy
+# Branching Strategy
 
-This document defines the governance for the `workflow-charter-drill` repository.
+## Branch Naming Convention
+All branches must adhere to the following prefixes to clearly indicate their purpose:
+* `feature/`: For new functionality (e.g., `feature/user-authentication`)
+* `bugfix/`: For non-critical bug fixes (e.g., `bugfix/login-crash`)
+* `hotfix/`: For critical fixes directly to production (e.g., `hotfix/payment-gateway-timeout`)
+* `release/`: For preparing a new release (e.g., `release/v1.2.0`)
+* `chore/`: For maintenance, dependency updates, or tooling (e.g., `chore/update-dependencies`)
 
-## 1. Branching Model: GitHub Flow
-- **main**: The only stable branch. Always deployable. Direct pushes are strictly forbidden.
-- **feature/**: For new features or non-critical improvements.
-- **bugfix/**: For resolving identified bugs.
-- **hotfix/**: For critical production issues (branched from `main` and merged back immediately).
+## Protected Branches
+The `main` branch and all `release/*` branches are strictly protected. 
+**Required Protection Settings:**
+* **Require pull request reviews before merging:** Ensures code is peer-reviewed for quality, readability, and security before integration.
+* **Require status checks to pass before merging:** Ensures automated tests, builds, and linters run and pass, preventing broken code from entering the branch.
+* **Require branches to be up to date before merging:** Prevents logical conflicts that might arise from testing a PR against an older version of the protected branch.
+* **Restrict who can push to matching branches:** Enforces the PR workflow by preventing anyone from force-pushing or committing directly.
 
-## 2. Commit Standards
-We follow **Conventional Commits**:
-- `feat:` for new features
-- `fix:` for bug fixes
-- `chore:` for maintenance
-- `docs:` for documentation changes
+## Branch Lifecycle
+1. **Creation:** Created from the latest `main` (or the respective `release` branch for hotfixes).
+2. **Development:** Commits are added with clear, descriptive messages.
+3. **Review:** A Pull Request is opened against `main`. Required reviewers are assigned.
+4. **Merge:** Upon approval and passing CI gates, the PR is merged (using squash and merge).
+5. **Deletion:** The branch is deleted immediately after merging.
+* **Maximum Age:** A feature branch must not be kept open for more than **14 days** to prevent large, unmanageable merge conflicts and scope creep.
 
-## 3. Pull Request Requirements
-- Must use the PR template.
-- Requires successful CI/CD pipeline execution.
-- Requires at least 1 approval from a member of the `@CODEOWNERS`.
-- No merge conflicts allowed.
-
-## 4. Release Process
-- Every merge to `main` must be tagged with a semantic version (e.g., `v1.0.0`).
-- Releases are automatically generated via GitHub Actions upon tagging.
+## Sync Policy
+Developers must frequently sync their active branches with `main`.
+* **Frequency:** At least once daily.
+* **Command:** `git fetch origin && git rebase origin/main` (this ensures a clean, linear history without unnecessary merge commits in the feature branch).
