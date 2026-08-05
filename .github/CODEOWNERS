@@ -1,6 +1,43 @@
-# This is the CODEOWNERS file.
-# It defines who is responsible for different parts of the codebase.
+# CODEOWNERS
+#
+# This file assigns automatic review ownership to specific paths in this repository.
+# When a pull request modifies any file under a listed path, GitHub will automatically
+# request a review from the designated owner(s) before the PR can be merged.
+#
+# Format: <path-pattern> <@owner-or-team>
+# Patterns are matched from top to bottom. The last matching pattern wins.
+# See: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
 
-* @kalviumcommunity/devops-instructors
+# ── Root-level governance documents ──────────────────────────────────────────
+# Any change to the workflow charter, audit, branching strategy, or contributing
+# guide modifies team-wide process agreements. These require sign-off from the
+# engineering lead to prevent undocumented policy drift.
+/*.md @kalviumcommunity/engineering-lead
+
+# ── Payment processing logic ──────────────────────────────────────────────────
+# src/payments.js handles all financial transaction logic including tax
+# calculation, duplicate detection, and payment submission. A defect here
+# directly affects revenue and customer trust. Changes must be reviewed by the
+# fintech team who understands the business rules and compliance requirements.
 /src/payments.js @kalviumcommunity/fintech-team
+
+# ── Authentication and authorization logic ────────────────────────────────────
+# src/auth.js controls session management, token issuance, and access control.
+# A vulnerability introduced here could expose all user accounts. Changes must
+# be reviewed by the security team who can assess authentication risk surface.
 /src/auth.js @kalviumcommunity/security-team
+
+# ── CI/CD and GitHub Actions configuration ────────────────────────────────────
+# .github/workflows/ defines the automated pipeline that gates every merge to
+# main. Modifications here can silently disable quality gates (lint, test, build)
+# for all future PRs. Changes require review from the DevOps team who owns the
+# pipeline and understands the downstream deployment implications.
+/.github/workflows/ @kalviumcommunity/devops-team
+
+# ── PR template and CODEOWNERS (this file) ───────────────────────────────────
+# .github/PULL_REQUEST_TEMPLATE.md and .github/CODEOWNERS define how all code
+# review works in this repository. Removing a required section from the PR
+# template or reassigning ownership paths without review creates governance gaps.
+# Changes require sign-off from the engineering lead.
+/.github/PULL_REQUEST_TEMPLATE.md @kalviumcommunity/engineering-lead
+/.github/CODEOWNERS @kalviumcommunity/engineering-lead

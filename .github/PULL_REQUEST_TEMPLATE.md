@@ -1,21 +1,28 @@
-# Pull Request Template
+## What Changed
 
-## Description
-Please include a summary of the change and which issue is fixed. Include relevant motivation and context.
+<!-- Describe the specific code changes made in this PR. List the files modified and summarize what was added, removed, or updated — be concrete enough that a reviewer can follow the diff without guessing your intent. -->
 
-Fixes # (issue)
+## Why This Change
 
-## Type of change
-- [ ] Bug fix (non-breaking change which fixes an issue)
-- [ ] New feature (non-breaking change which adds functionality)
-- [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected)
-- [ ] Documentation update
+<!-- Explain the problem this PR solves or the reason it was needed. Reference the issue, bug report, or product requirement that motivated this work (e.g., "Fixes #42 — auth tokens were not expiring correctly after logout"). -->
 
-## Checklist:
-- [ ] My code follows the style guidelines of this project
-- [ ] I have performed a self-review of my own code
-- [ ] I have commented my code, particularly in hard-to-understand areas
-- [ ] I have made corresponding changes to the documentation
-- [ ] My changes generate no new warnings
-- [ ] I have added tests that prove my fix is effective or that my feature works
-- [ ] New and existing unit tests pass locally with my changes
+## How It Was Tested
+
+<!-- Describe every method used to verify this change: unit tests run, integration tests passed, manual steps performed, and edge cases checked. Paste the test command output if relevant. Stating "it works on my machine" is not sufficient. -->
+
+## Screenshot or Log Evidence
+
+<!-- Attach a screenshot, screen recording, or log output that demonstrates the change working as expected. For backend changes, paste the relevant request/response or log lines. Remove this section only if the change has absolutely no observable output. -->
+
+## Risks and Dependencies
+
+<!-- Identify any risk this PR introduces: breaking changes to existing behavior, changes to shared utilities, database migrations required, environment variables added, or dependencies on another PR being merged first. If there are no risks, write "None identified" — do not leave this section blank. -->
+
+---
+
+**Checklist**
+- [ ] Branch is up to date with `main` (`git rebase origin/main`)
+- [ ] All CI checks are passing
+- [ ] Self-review completed — I have read my own diff
+- [ ] No debug logs, commented-out code, or TODO comments left in
+- [ ] CODEOWNERS for affected paths have been requested as reviewers
