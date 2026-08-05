@@ -1,6 +1,13 @@
-# This is the CODEOWNERS file.
-# It defines who is responsible for different parts of the codebase.
+# CODEOWNERS
+
+# Default ownership ensures that files without a specialized owner still receive an engineering review.
 
 * @kalviumcommunity/devops-instructors
+
+# Payment logic requires fintech review because changes can affect financial transactions and production payment behavior.
+
 /src/payments.js @kalviumcommunity/fintech-team
+
+# Authentication logic requires security review because it controls user identity, authorization, and token handling.
+
 /src/auth.js @kalviumcommunity/security-team
