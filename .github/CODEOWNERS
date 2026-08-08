@@ -1,6 +1,13 @@
-# This is the CODEOWNERS file.
-# It defines who is responsible for different parts of the codebase.
+# CODEOWNERS
 
-* @kalviumcommunity/devops-instructors
-/src/payments.js @kalviumcommunity/fintech-team
-/src/auth.js @kalviumcommunity/security-team
+# Authentication changes require review from the security/backend owner.
+
+src/auth.js @backend-owner
+
+# Payment logic directly affects financial calculations and requires payment ownership review.
+
+src/payments.js @payments-owner
+
+# Core application/API behavior should be reviewed by the application owner.
+
+src/app.js @application-owner
