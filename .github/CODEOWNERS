@@ -1,6 +1,15 @@
-# This is the CODEOWNERS file.
-# It defines who is responsible for different parts of the codebase.
+# Owners are requested automatically when a pull request changes these paths.
 
-* @kalviumcommunity/devops-instructors
-/src/payments.js @kalviumcommunity/fintech-team
+# The application entry point controls routing and server behavior, so the backend maintainer must review it.
+/src/app.js @Palchhi8
+
+# Authentication changes require review from the security team.
 /src/auth.js @kalviumcommunity/security-team
+
+# Payment calculations and integrations require review from the fintech team.
+/src/payments.js @kalviumcommunity/fintech-team
+
+# Documentation and workflow policy changes require governance review.
+/docs/ @kalviumcommunity/devops-instructors
+/BRANCHING.md @kalviumcommunity/devops-instructors
+/WORKFLOW-CHARTER.md @kalviumcommunity/devops-instructors
