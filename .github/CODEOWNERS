@@ -1,6 +1,15 @@
-# This is the CODEOWNERS file.
-# It defines who is responsible for different parts of the codebase.
+# The API entry point owns route exposure and shared server startup behavior.
+/src/app.js @kalviumcommunity/backend-team
 
-* @kalviumcommunity/devops-instructors
-/src/payments.js @kalviumcommunity/fintech-team
+# Authentication handles identity-sensitive token validation and requires security review.
 /src/auth.js @kalviumcommunity/security-team
+
+# Payment calculations and transaction processing require financial-domain review.
+/src/payments.js @kalviumcommunity/fintech-team
+
+# User-facing project instructions must remain accurate and consistent.
+/docs/ @kalviumcommunity/docs-team
+README.md @kalviumcommunity/docs-team
+
+# Workflow and repository governance changes require DevOps review.
+/.github/ @kalviumcommunity/devops-instructors
